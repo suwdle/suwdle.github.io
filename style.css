@@ -461,27 +461,6 @@ footer {
     background-color: var(--color-accent-hover);
 }
 
-.status {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.9em;
-    font-weight: 600;
-    color: #fff;
-}
-
-.status-accepted {
-    background-color: #17612f;
-}
-
-.status-under-review {
-    background-color: #ffc107;
-    color: var(--color-text);
-}
-
-.status-published {
-    background-color: #0f6270;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .project-item,
     .publication-item,

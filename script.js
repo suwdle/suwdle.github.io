@@ -42,7 +42,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h3>${pub.title}</h3>
                     <p><strong>Authors:</strong> ${pub.authors}</p>
                     <p><strong>Conference:</strong> ${pub.conference}</p>
-                    <p><strong>Status:</strong> <span class="status status-${pub.status.toLowerCase().replace(/ /g, '-')}">${pub.status}</span></p>
                     <a href="${pub.link}" aria-label="View publication: ${pub.title}">View Details</a>
                 `;
                 publicationList.appendChild(item);
