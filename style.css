@@ -149,6 +149,26 @@ section {
     line-height: 1.6;
 }
 
+.certification {
+    flex: 0 0 200px;
+    padding-top: 8px;
+}
+
+.certification h3,
+.certification-item h4 {
+    margin: 0 0 8px;
+}
+
+.certification-item p {
+    margin: 0 0 4px;
+}
+
+.certification-full-name,
+.certification-date {
+    color: #666;
+    font-size: 0.9em;
+}
+
 /* 반응형 디자인 개선 */
 @media (max-width: 768px) {
     .project-list {
@@ -167,6 +187,11 @@ section {
     }
     
     .about-description {
+        padding-top: 0;
+    }
+
+    .certification {
+        flex-basis: auto;
         padding-top: 0;
     }
 }
