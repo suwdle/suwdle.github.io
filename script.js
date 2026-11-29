@@ -9,12 +9,12 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!projectList) return;
             projectList.innerHTML = '';
             projects.forEach(project => {
-                const item = document.createElement('div');
+                const item = document.createElement('article');
                 item.className = 'project-item';
                 item.innerHTML = `
                     <h3>${project.title}</h3>
                     <p>${project.description}</p>
-                    <a href="${project.link}">View Project</a>
+                    <a href="${project.link}" aria-label="View project: ${project.title}">View Project</a>
                 `;
                 projectList.appendChild(item);
             });
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .catch(error => {
             const projectList = document.getElementById('project-list');
             if (projectList) {
-                projectList.innerHTML = `<div style='color:red;'>${error.message}</div>`;
+                projectList.innerHTML = `<p class="load-error" lang="ko" role="alert">${error.message}</p>`;
             }
         });
 
@@ -36,14 +36,14 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!publicationList) return;
             publicationList.innerHTML = '';
             publications.forEach(pub => {
-                const item = document.createElement('div');
+                const item = document.createElement('article');
                 item.className = 'publication-item';
                 item.innerHTML = `
                     <h3>${pub.title}</h3>
                     <p><strong>Authors:</strong> ${pub.authors}</p>
                     <p><strong>Conference:</strong> ${pub.conference}</p>
                     <p><strong>Status:</strong> <span class="status status-${pub.status.toLowerCase().replace(/ /g, '-')}">${pub.status}</span></p>
-                    <a href="${pub.link}">View Details</a>
+                    <a href="${pub.link}" aria-label="View publication: ${pub.title}">View Details</a>
                 `;
                 publicationList.appendChild(item);
             });
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .catch(error => {
             const publicationList = document.getElementById('publication-list');
             if (publicationList) {
-                publicationList.innerHTML = `<div style='color:red;'>${error.message}</div>`;
+                publicationList.innerHTML = `<p class="load-error" lang="ko" role="alert">${error.message}</p>`;
             }
         });
 }); 

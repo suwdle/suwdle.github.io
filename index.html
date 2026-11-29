@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +8,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
         <h1>Seokjun Song</h1>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -22,11 +23,11 @@
         </ul>
     </nav>
 
-    <main>
+    <main id="main-content">
         <section id="home" class="hero">
             <div class="hero-content">
                 <p class="hero-eyebrow">Hello, I'm Seokjun Song</p>
-                <h2>Software Engineering &amp; Artificial Intelligence</h2>
+                <h4>Software Engineering &amp; Artificial Intelligence</h4>
                 <p class="hero-intro">I'm interested in machine learning, AI ethics, and reinforcement learning.</p>
                 <div class="hero-actions">
                     <a class="hero-button hero-button-primary" href="#projects">View my projects</a>
@@ -39,7 +40,7 @@
             <h2>About Me</h2>
             <div class="about-flex">
                 <div class="profile-picture">
-                    <img src="images/profile.jpg" alt="Profile Picture">
+                    <img src="images/profile.jpg" alt="Portrait of Seokjun Song">
                 </div>
                 <div class="about-description">
                     <p>I graduated at Sungkonghoe University in Seoul with a bachelor's degree in software engineering and Artificial Intelligence. I'm interested in machine learning and AI ethics. I'm currently learning about reinforcement learning and its applications.</p>
@@ -75,7 +76,7 @@
             <p>You can contact me through the following channels.</p>
             <ul>
                 <li>Email: <a href="mailto:suwdle1917@gmail.com">suwdle1917@gmail.com</a></li>
-                <li>GitHub: <a href="https://github.com/suwdle" target="_blank">github.com/suwdle</a></li>
+                <li>GitHub: <a href="https://github.com/suwdle" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">github.com/suwdle</a></li>
             </ul>
         </section>
     </main>

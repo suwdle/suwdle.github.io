@@ -23,6 +23,31 @@ body {
     color: var(--color-text);
 }
 
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    transform: translateY(-150%);
+    background-color: var(--color-surface);
+    color: var(--color-accent-hover);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--color-accent-hover);
+    outline-offset: 3px;
+}
+
+nav a:focus-visible,
+.hero-button:focus-visible {
+    outline-color: #f2b5a8;
+}
+
 h1,
 h2,
 h3,
@@ -204,6 +229,10 @@ section h2 {
 .project-item:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.load-error {
+    color: var(--color-accent-hover);
 }
 
 /* 프로젝트 제목 */
@@ -441,14 +470,30 @@ footer {
 }
 
 .status-accepted {
-    background-color: #28a745;
+    background-color: #17612f;
 }
 
 .status-under-review {
     background-color: #ffc107;
-    color: #333;
+    color: var(--color-text);
 }
 
 .status-published {
-    background-color: #17a2b8;
+    background-color: #0f6270;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-item,
+    .publication-item,
+    nav ul li a,
+    .hero-button,
+    .project-item a,
+    .publication-item a {
+        transition: none;
+    }
+
+    .project-item:hover,
+    .publication-item:hover {
+        transform: none;
+    }
 }
