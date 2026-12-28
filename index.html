@@ -1,109 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seokjun Song</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seokjun Song</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cobalt: '#2438e8', ink: '#0d1030', tang: '#ff8a4c', mist: '#eef0fb' },
+  fontFamily: { sans: ['"IBM Plex Sans KR"', 'sans-serif'], display: ['"Bricolage Grotesque"', '"IBM Plex Sans KR"', 'sans-serif'] }
+} } };
+</script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { word-break: keep-all; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #ff8a4c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
 </head>
-<body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-        <h1><a href="#home">Seokjun Song</a></h1>
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+<body class="bg-mist font-sans text-ink antialiased">
+<div id="root"></div>
+<noscript>This page needs JavaScript. Contact: suwdle1917@gmail.com</noscript>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script>
+const { useState, useEffect } = React;
+const html = htm.bind(React.createElement);
+
+function useJson(url) {
+  const [state, set] = useState({ data: null, error: false });
+  useEffect(() => {
+    fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(data => set({ data, error: false }))
+      .catch(() => set({ data: null, error: true }));
+  }, [url]);
+  return state;
+}
+
+const Title = ({ children }) => html`<h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-8">${children}</h2>`;
+const Status = ({ error, what }) => html`<p role="status" lang="ko">${error ? `${what} 데이터를 불러올 수 없습니다.` : '불러오는 중…'}</p>`;
+const wrap = 'mx-auto max-w-5xl px-5 py-14';
+const certs = [
+  ['2026.12', '빅데이터분석기사'],
+  ['2026.06', '컴퓨터활용능력 2급'],
+  ['2025.04', 'SQLD', 'SQL 개발자'],
+  ['2025.03', 'ADsP', '데이터분석준전문가']
+];
+
+function App() {
+  const projects = useJson('./projects.json');
+  const pubs = useJson('./publications.json');
+  const [photo, setPhoto] = useState(true);
+  const tones = ['bg-cobalt text-white', 'bg-white', 'bg-tang', 'bg-ink text-white'];
+
+  return html`
+  <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
+  <nav aria-label="Main navigation" className="fixed top-3 inset-x-3 z-40 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 rounded-full bg-white/90 px-5 py-3 shadow-lg backdrop-blur text-sm font-medium">
+    <a href="#home" className="font-display font-extrabold text-base">Seokjun Song</a>
+    <div className="flex gap-3 sm:gap-6">
+      ${['About', 'Projects', 'Publications', 'Contact'].map(n => html`<a key=${n} href=${'#' + n.toLowerCase()} className="hover:text-cobalt">${n}</a>`)}
+    </div>
+  </nav>
+
+  <main id="main">
+    <header id="home" className="bg-cobalt text-white">
+      <div className="mx-auto max-w-5xl px-5 pt-32 pb-16">
+        <div>
+          <p className="mb-2 text-base">Hello, I'm</p>
+          <h1 className="font-display font-extrabold tracking-tight text-4xl sm:text-5xl">Seokjun Song</h1>
+          <p className="mt-4 text-lg font-bold">Software Engineering & Artificial Intelligence</p>
+          <p className="mt-3 text-white/85">I'm interested in machine learning, AI ethics, and Pajama Parties.</p>
+          <div className="mt-8 flex flex-wrap gap-3 font-bold">
+            <a href="#projects" className="rounded-full bg-tang px-6 py-3 text-ink hover:bg-white">View my projects</a>
+            <a href="#contact" className="rounded-full border-2 border-white/60 px-6 py-3 hover:border-white">Contact me</a>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main id="main-content">
-        <section id="home" class="hero">
-            <div>
-                <p class="hero-hello">Hello, I'm Seokjun Song</p>
-                <h2>Software Engineering &amp; Artificial Intelligence</h2>
-                <p class="hero-intro">I'm interested in machine learning, AI ethics, and Pajama Parties.</p>
-                <div class="hero-actions">
-                    <a class="hero-button hero-button-primary" href="#projects">View my projects</a>
-                    <a class="hero-button" href="#contact">Contact me</a>
-                </div>
-            </div>
-            <figure class="hero-demo">
-                <canvas id="gridworld" width="480" height="360" role="img" aria-label="An agent learning a path to a goal with Q-learning"></canvas>
-                <figcaption>
-                    <span>An agent learning its way to the goal (Q-learning). <span id="episode"></span></span>
-                    <button type="button" id="replay">Train again</button>
-                </figcaption>
-            </figure>
-        </section>
+    <section id="about" className=${wrap}>
+      <${Title}>About me<//>
+      <div className="grid gap-4 md:grid-cols-6">
+        ${photo && html`
+          <div className="md:col-span-2 md:row-span-2 min-h-[260px] overflow-hidden rounded-3xl relative">
+            <img src="images/profile.jpg" alt="Portrait of Seokjun Song" onError=${() => setPhoto(false)} className="absolute inset-0 h-full w-full object-cover" />
+          </div>`}
+        <p className=${`${photo ? 'md:col-span-4' : 'md:col-span-6'} rounded-3xl bg-white p-6 text-base leading-relaxed`}>I graduated from Sungkonghoe University in Seoul with a bachelor's degree in software engineering and Artificial Intelligence. I'm currently learning about reinforcement learning and its applications.</p>
+        ${[['GPA', '4.03'], ['Major GPA', '4.34']].map(([k, v]) => html`
+          <div key=${k} className=${`${photo ? 'md:col-span-2' : 'md:col-span-3'} rounded-3xl bg-ink p-6 text-white`}>
+            <p className="font-display text-3xl font-extrabold">${v}</p><p className="mt-1 text-white/70">${k}</p>
+          </div>`)}
+      </div>
+      <h3 lang="ko" className="mt-10 mb-5 text-lg font-bold">자격증</h3>
+      <ol lang="ko" className="grid gap-6 sm:grid-cols-4">
+        ${certs.map(([date, name, full]) => html`
+          <li key=${name} className="border-t-4 border-cobalt pt-4">
+            <time className="text-sm text-cobalt font-bold">${date}</time>
+            <p className="text-base font-bold">${name}</p>
+            ${full && html`<p className="text-sm text-ink/60">${full}</p>`}
+          </li>`)}
+      </ol>
+    </section>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <div class="about-flex">
-                <div class="profile-picture">
-                    <img src="images/profile.jpg" alt="Portrait of Seokjun Song">
-                </div>
-                <div class="about-description">
-                    <p>I graduated from Sungkonghoe University in Seoul with a bachelor's degree in software engineering and Artificial Intelligence. I'm interested in machine learning and AI ethics. I'm currently learning about reinforcement learning and its applications.</p>
-                </div>
-                <div class="school" lang="ko">
-                    <h3>대학 성적 및 장학금</h3>
-                    <p>GPA: 4.03</p>
-                    <p>Major GPA: 4.34</p>
-                </div>
-                <div class="certification" lang="ko">
-                    <h3>자격증</h3>
-                    <div class="certification-item">
-                        <h4>빅데이터분석기사</h4>
-                        <p class="certification-date">Earned: 2026.12</p>
-                    </div>
-                    <div class="certification-item">
-                        <h4>컴퓨터활용능력 2급</h4>
-                        <p class="certification-date">Earned: 2026.06</p>
-                    </div>
-                    <div class="certification-item">
-                        <h4>SQLD</h4>
-                        <p>SQL 개발자</p>
-                        <p class="certification-date">Earned: 2025.04</p>
-                    </div>
-                    <div class="certification-item">
-                        <h4>ADsP</h4>
-                        <p>데이터분석준전문가</p>
-                        <p class="certification-date">Earned: 2025.03</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section id="projects" className=${wrap}>
+      <${Title}>Projects<//>
+      ${!projects.data ? html`<${Status} error=${projects.error} what="프로젝트" />` : html`
+        <div className="space-y-6">
+          ${projects.data.map((p, i) => html`
+            <article key=${i} className=${`sticky rounded-3xl p-6 sm:p-8 min-h-[200px] shadow-xl ${tones[i % 4]}`} style=${{ top: 90 + (i % 4) * 14 }}>
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold">${p.title}</h3>
+              <p className="mt-3 max-w-2xl opacity-90">${p.description}</p>
+              <a href=${p.link} aria-label=${`View project: ${p.title}`} className="mt-6 inline-block rounded-full border-2 border-current px-5 py-2 font-bold hover:underline">View project</a>
+            </article>`)}
+        </div>`}
+    </section>
 
-        <section id="projects">
-            <h2>My Projects</h2>
-            <div class="project-list" id="project-list"></div>
-        </section>
+    <section id="publications" className=${wrap}>
+      <${Title}>Publications<//>
+      ${!pubs.data ? html`<${Status} error=${pubs.error} what="논문" />` : pubs.data.map((p, i) => html`
+        <a key=${i} href=${p.link} className="group block border-t-2 border-ink py-8 transition-colors hover:bg-white">
+          <h3 className="text-lg font-bold group-hover:text-cobalt">${p.title}</h3>
+          <p className="mt-2">${p.authors}</p>
+          <p className="text-ink/60">${p.conference}</p>
+        </a>`)}
+    </section>
 
-        <section id="publications">
-            <h2>Publications</h2>
-            <div class="publication-list" id="publication-list"></div>
-        </section>
+    <section id="contact" className="bg-ink text-white">
+      <div className=${wrap}>
+        <${Title}>Let's talk<//>
+        <a href="mailto:suwdle1917@gmail.com" className="font-display text-xl sm:text-3xl font-extrabold text-tang hover:underline">suwdle1917@gmail.com</a>
+        <p className="mt-4">GitHub: <a href="https://github.com/suwdle" target="_blank" rel="noopener noreferrer" className="underline">github.com/suwdle</a></p>
+        <p className="mt-16 text-sm text-white/50">© 2026 Seokjun Song. All rights reserved.</p>
+      </div>
+    </section>
+  </main>`;
+}
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>You can contact me through the following channels.</p>
-            <ul>
-                <li>Email: <a href="mailto:suwdle1917@gmail.com">suwdle1917@gmail.com</a></li>
-                <li>GitHub: <a href="https://github.com/suwdle" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">github.com/suwdle</a></li>
-            </ul>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Seokjun Song. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="gridworld.js"></script>
+const Root = () => {
+  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []);
+  return html`<${App} />`;
+};
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${Root} />`);
+</script>
 </body>
 </html>
