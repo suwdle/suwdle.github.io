@@ -5,35 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seokjun Song</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header>
-        <h1>Seokjun Song</h1>
+    <header class="site-header">
+        <h1><a href="#home">Seokjun Song</a></h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
     </header>
-
-    <nav aria-label="Main navigation">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
 
     <main id="main-content">
         <section id="home" class="hero">
-            <div class="hero-content">
-                <p class="hero-eyebrow">Hello, I'm Seokjun Song</p>
-                <h3>Software Engineering &amp; Artificial Intelligence</h3>
+            <div>
+                <p class="hero-hello">Hello, I'm Seokjun Song</p>
+                <h2>Software Engineering &amp; Artificial Intelligence</h2>
                 <p class="hero-intro">I'm interested in machine learning, AI ethics, and Pajama Parties.</p>
                 <div class="hero-actions">
                     <a class="hero-button hero-button-primary" href="#projects">View my projects</a>
-                    <a class="hero-button hero-button-secondary" href="#contact">Contact me</a>
+                    <a class="hero-button" href="#contact">Contact me</a>
                 </div>
             </div>
+            <figure class="hero-demo">
+                <canvas id="gridworld" width="480" height="360" role="img" aria-label="An agent learning a path to a goal with Q-learning"></canvas>
+                <figcaption>
+                    <span>An agent learning its way to the goal (Q-learning). <span id="episode"></span></span>
+                    <button type="button" id="replay">Train again</button>
+                </figcaption>
+            </figure>
         </section>
 
         <section id="about">
@@ -43,31 +48,32 @@
                     <img src="images/profile.jpg" alt="Portrait of Seokjun Song">
                 </div>
                 <div class="about-description">
-                    <p>I graduated at Sungkonghoe University in Seoul with a bachelor's degree in software engineering and Artificial Intelligence. I'm interested in machine learning and AI ethics. I'm currently learning about reinforcement learning and its applications.</p>
+                    <p>I graduated from Sungkonghoe University in Seoul with a bachelor's degree in software engineering and Artificial Intelligence. I'm interested in machine learning and AI ethics. I'm currently learning about reinforcement learning and its applications.</p>
                 </div>
-                <div class="school">
+                <div class="school" lang="ko">
                     <h3>대학 성적 및 장학금</h3>
                     <p>GPA: 4.03</p>
                     <p>Major GPA: 4.34</p>
-
                 </div>
-                <div class="certification">
-                    <h3>Certifications</h3>
+                <div class="certification" lang="ko">
+                    <h3>자격증</h3>
                     <div class="certification-item">
                         <h4>빅데이터분석기사</h4>
                         <p class="certification-date">Earned: 2026.12</p>
+                    </div>
+                    <div class="certification-item">
                         <h4>컴퓨터활용능력 2급</h4>
                         <p class="certification-date">Earned: 2026.06</p>
                     </div>
                     <div class="certification-item">
-                        <h4>ADsP</h4>
-                        <p class="certification-full-name">데이터분석준전문가</p>
-                        <p class="certification-date">Earned: 2025.03</p>
+                        <h4>SQLD</h4>
+                        <p>SQL 개발자</p>
+                        <p class="certification-date">Earned: 2025.04</p>
                     </div>
                     <div class="certification-item">
-                        <h4>SQLD</h4>
-                        <p class="certification-full-name">SQL 개발자</p>
-                        <p class="certification-date">Earned: 2025.04</p>
+                        <h4>ADsP</h4>
+                        <p>데이터분석준전문가</p>
+                        <p class="certification-date">Earned: 2025.03</p>
                     </div>
                 </div>
             </div>
@@ -94,9 +100,10 @@
     </main>
 
     <footer>
-        <p>&copy; 2025 Seokjun Song. All rights reserved.</p>
+        <p>&copy; 2026 Seokjun Song. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>
+    <script src="gridworld.js"></script>
 </body>
-</html> 
+</html>
