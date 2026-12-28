@@ -42,6 +42,11 @@ function useJson(url) {
 const Title = ({ children }) => html`<h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-8">${children}</h2>`;
 const Status = ({ error, what }) => html`<p role="status" lang="ko">${error ? `${what} 데이터를 불러올 수 없습니다.` : '불러오는 중…'}</p>`;
 const wrap = 'mx-auto max-w-5xl px-5 py-14';
+// 장학금: 아래 임시 내용을 실제 내용으로 바꾸세요. ['장학금 이름', '받은 시기']
+const scholarships = [
+  ['성적최우수장학금', '2024년 1학기 ~ 2025년 1학기'],
+  ['성적우수장학금', '2023년 1학기 ~ 2학기']
+];
 const certs = [
   ['2026.12', '빅데이터분석기사'],
   ['2026.06', '컴퓨터활용능력 2급'],
@@ -70,8 +75,8 @@ function App() {
         <div>
           <p className="mb-2 text-base">Hello, I'm</p>
           <h1 className="font-display font-extrabold tracking-tight text-4xl sm:text-5xl">Seokjun Song</h1>
-          <p className="mt-4 text-lg font-bold">Software Engineering & Artificial Intelligence</p>
-          <p className="mt-3 text-white/85">I'm interested in machine learning, AI ethics, and Pajama Parties.</p>
+          <p className="mt-4 text-lg font-bold">소프트웨어 & 인공지능</p>
+          <p className="mt-3 text-white/85">우 우와와 우와 우와와 타쿠타쿠 챠오</p>
           <div className="mt-8 flex flex-wrap gap-3 font-bold">
             <a href="#projects" className="rounded-full bg-tang px-6 py-3 text-ink hover:bg-white">View my projects</a>
             <a href="#contact" className="rounded-full border-2 border-white/60 px-6 py-3 hover:border-white">Contact me</a>
@@ -87,11 +92,18 @@ function App() {
           <div className="md:col-span-2 md:row-span-2 min-h-[260px] overflow-hidden rounded-3xl relative">
             <img src="images/profile.jpg" alt="Portrait of Seokjun Song" onError=${() => setPhoto(false)} className="absolute inset-0 h-full w-full object-cover" />
           </div>`}
-        <p className=${`${photo ? 'md:col-span-4' : 'md:col-span-6'} rounded-3xl bg-white p-6 text-base leading-relaxed`}>I graduated from Sungkonghoe University in Seoul with a bachelor's degree in software engineering and Artificial Intelligence. I'm currently learning about reinforcement learning and its applications.</p>
-        ${[['GPA', '4.03'], ['Major GPA', '4.34']].map(([k, v]) => html`
-          <div key=${k} className=${`${photo ? 'md:col-span-2' : 'md:col-span-3'} rounded-3xl bg-ink p-6 text-white`}>
-            <p className="font-display text-3xl font-extrabold">${v}</p><p className="mt-1 text-white/70">${k}</p>
-          </div>`)}
+        <p className=${`${photo ? 'md:col-span-4' : 'md:col-span-6'} rounded-3xl bg-white p-6 text-base leading-relaxed`}>성공회대학교에서 소프트웨어/인공지능 복수전공으로 학부 졸업했습니다.</p>
+        <div className=${`${photo ? 'md:col-span-2' : 'md:col-span-3'} rounded-3xl bg-ink p-6 text-white flex gap-8`}>
+          ${[['GPA', '4.03'], ['Major GPA', '4.34']].map(([k, v]) => html`
+            <div key=${k}><p className="font-display text-3xl font-extrabold">${v}</p><p className="mt-1 text-white/70">${k}</p></div>`)}
+        </div>
+        <div lang="ko" className=${`${photo ? 'md:col-span-2' : 'md:col-span-3'} rounded-3xl bg-white p-6`}>
+          <h3 className="font-bold">장학금</h3>
+          <ul className="mt-2 space-y-2">
+            ${scholarships.map(([name, date], i) => html`
+              <li key=${i}><p>${name}</p><p className="text-sm text-ink/60">${date}</p></li>`)}
+          </ul>
+        </div>
       </div>
       <h3 lang="ko" className="mt-10 mb-5 text-lg font-bold">자격증</h3>
       <ol lang="ko" className="grid gap-6 sm:grid-cols-4">
