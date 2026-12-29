@@ -1,40 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publication Detail</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../Projects/project-detail.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoneGAT - Publication Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cobalt: '#2438e8', ink: '#0d1030', tang: '#ff8a4c', mist: '#eef0fb' },
+  fontFamily: { sans: ['"IBM Plex Sans KR"', 'sans-serif'], display: ['"Bricolage Grotesque"', '"IBM Plex Sans KR"', 'sans-serif'] }
+} } };
+</script>
+<style>
+body { word-break: keep-all; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #ff8a4c; outline-offset: 3px; }
+</style>
 </head>
-<body>
-    <header>
-        <h1>Seokjun Song</h1>
-    </header>
+<body class="flex min-h-screen flex-col bg-mist font-sans text-ink antialiased">
+<nav aria-label="Main navigation" class="fixed top-3 inset-x-3 z-40 mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full bg-white/90 px-5 py-3 shadow-lg backdrop-blur text-sm font-medium">
+  <a href="../index.html" class="font-display font-extrabold text-base">Seokjun Song</a>
+  <a href="../index.html#publications" class="hover:text-cobalt">Back to Publications</a>
+</nav>
 
-    <nav>
-        <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#publications">Back to Publications</a></li>
-        </ul>
-    </nav>
+<header class="bg-cobalt text-white">
+  <div class="mx-auto max-w-5xl px-5 pt-28 pb-12">
+    <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">StoneGAT</h1>
+    <p class="mt-4 max-w-3xl text-lg font-bold">Skeleton-aware Graph Attention Networks for Robust Fall Detection from Single-frame Poses</p>
+    <p class="mt-2 text-sm text-white/80"><strong class="text-white">Seokjun Song</strong>, Soeun Chun, Doyeop Lee and Sangyun Lee</p>
+    <div class="mt-6 flex flex-wrap gap-3 text-sm font-bold">
+      <a href="https://link.springer.com/article/10.1007/s12555-025-0546-z" target="_blank" rel="noopener noreferrer" class="rounded-full bg-tang px-5 py-2 text-ink hover:bg-white">Springer Link</a>
+    </div>
+  </div>
+</header>
 
-    <main>
-        <section>
-            <h2>StoneGAT: Skeleton-aware Graph Attention Networks for Robust Fall Detection from Single-frame Poses</h2>
-            <p><strong>Authors:</strong> Seokjun Song, Soeun Chun, Doyeop Lee and Sangyun Lee</p>
-            
-            <h3>Abstract</h3>
-            <p>
-                Robust fall detection is critical in safety-sensitive contexts such as elderly care. Recent fall detection methods leverage 2D human pose estimation, which encodes posture as compact skeletal keypoints. However, these systems are vulnerable to performance degradation when body parts are occluded or keypoints are missing. We propose a fall detection framework based on single-frame 2D pose estimation and a Skeleton-aware Graph Attention Network (StoneGAT). StoneGAT enhances GAT by incorporating edge features such as bone lengths, joint angles, and confidence metrics. We also introduce PointOut, a data augmentation strategy that masks keypoints during training to simulate occlusion and improve robustness. Experiments on a combined dataset of AI-hub and in-house samples show that StoneGAT with PointOut outperforms baseline models under severe occlusion.
-            </p>
-            <p><a href="https://link.springer.com/article/10.1007/s12555-025-0546-z" target="_blank">[Springer Link]</a></p>
-            <p><a href="#" target="_blank">[DOI Link]</a></p>
-        </section>
-    </main>
+<main class="mx-auto w-full max-w-5xl flex-1 px-5 py-12">
+  <section>
+    <h2 class="font-display text-2xl font-extrabold mb-4">Abstract</h2>
+    <div class="space-y-4 rounded-3xl bg-white p-6 leading-relaxed">
+      <p>Robust fall detection is critical in safety-sensitive contexts such as elderly care. Recent fall detection methods leverage 2D human pose estimation, which encodes posture as compact skeletal keypoints. However, these systems are vulnerable to performance degradation when body parts are occluded or keypoints are missing.</p>
+      <p>We propose a fall detection framework based on single-frame 2D pose estimation and a Skeleton-aware Graph Attention Network (StoneGAT). StoneGAT enhances GAT by incorporating edge features such as bone lengths, joint angles, and confidence metrics. We also introduce PointOut, a data augmentation strategy that masks keypoints during training to simulate occlusion and improve robustness.</p>
+    </div>
+  </section>
+</main>
 
-    <footer>
-        <p>&copy; 2025 Seokjun Song. All rights reserved.</p>
-    </footer>
+<footer class="bg-ink px-5 py-6 text-center text-sm text-white/60">© 2026 Seokjun Song. All rights reserved.</footer>
 </body>
 </html>
