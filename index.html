@@ -57,8 +57,7 @@ const certs = [
 const activities = [
   ['연구', [
     ['비전 기반 실시간 낙상 감지 시스템 개발', '2024년 2학기', [
-      ['역할', '학생연구자 · PM, 연구·개발 총괄, 교육 담당'],
-      ['내용','PM을 맡으며 연구와 개발의 모든 분야에 참여했습니다. 연구팀을 이끌며 연구 및 개발 도구들에 대한 교육도 병행했습니다.']
+      ['역할', '학생연구자 · PM, 연구·개발 총괄, 교육 담당']
     ]],
     ['자연어처리 스터디 및 교내 AI 챗봇 개발', '2023년 2학기', [
       ['역할', '학생연구자 (자유연구)'],
@@ -76,6 +75,46 @@ const activities = [
     ['인공지능 명예학회', '2023년 2학기 ~ 2024년 1학기', []]
   ]]
 ];
+
+const external = [
+  ['논문', [
+    ['IJCAS 국제 저널 논문 출간', '2025년', [
+      ['저널', 'International Journal of Control, Automation, and Systems (SCIE, Q2, IF 2.4)']
+    ]]
+  ]],
+  ['학회 발표', [
+    ['ICCAS 2025 논문 투고 및 Oral Session 발표', '2025년', []]
+  ]],
+  ['교육', [
+    ['LG Aimers 5기 수료', '2024년', []]
+  ]]
+];
+
+const Activities = ({ title, groups }) => html`
+      <h3 lang="ko" className="mt-12 mb-5 text-lg font-bold">${title}</h3>
+      <div lang="ko" className="rounded-3xl bg-white px-6 sm:px-8 divide-y divide-ink/10">
+        ${groups.map(([group, items]) => html`
+          <div key=${group} className="grid gap-3 py-6 sm:grid-cols-6">
+            <h4 className="font-bold text-cobalt">${group}</h4>
+            <div className="sm:col-span-5 space-y-6">
+              ${items.map(([name, period, rows]) => html`
+                <div key=${name}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <p className="font-bold">${name}</p>
+                    <p className="text-sm text-ink/60">${period}</p>
+                  </div>
+                  ${rows.length > 0 && html`
+                    <dl className="mt-2 space-y-1 text-sm">
+                      ${rows.map(([k, v]) => html`
+                        <div key=${k} className="flex gap-3">
+                          <dt className="w-14 shrink-0 text-ink/60">${k}</dt>
+                          <dd>${v}</dd>
+                        </div>`)}
+                    </dl>`}
+                </div>`)}
+            </div>
+          </div>`)}
+      </div>`;
 
 function App() {
   const projects = useJson('./projects.json');
@@ -137,30 +176,8 @@ function App() {
             ${full && html`<p className="text-sm text-ink/60">${full}</p>`}
           </li>`)}
       </ol>
-      <h3 lang="ko" className="mt-12 mb-5 text-lg font-bold">학내 활동</h3>
-      <div lang="ko" className="rounded-3xl bg-white px-6 sm:px-8 divide-y divide-ink/10">
-        ${activities.map(([group, items]) => html`
-          <div key=${group} className="grid gap-3 py-6 sm:grid-cols-6">
-            <h4 className="font-bold text-cobalt">${group}</h4>
-            <div className="sm:col-span-5 space-y-6">
-              ${items.map(([name, period, rows]) => html`
-                <div key=${name}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <p className="font-bold">${name}</p>
-                    <p className="text-sm text-ink/60">${period}</p>
-                  </div>
-                  ${rows.length > 0 && html`
-                    <dl className="mt-2 space-y-1 text-sm">
-                      ${rows.map(([k, v]) => html`
-                        <div key=${k} className="flex gap-3">
-                          <dt className="w-14 shrink-0 text-ink/60">${k}</dt>
-                          <dd>${v}</dd>
-                        </div>`)}
-                    </dl>`}
-                </div>`)}
-            </div>
-          </div>`)}
-      </div>
+      <${Activities} title="학내 활동" groups=${activities} />
+      <${Activities} title="대외 활동" groups=${external} />
     </section>
 
     <section id="projects" className=${wrap}>
