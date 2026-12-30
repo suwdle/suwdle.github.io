@@ -53,6 +53,28 @@ const certs = [
   ['2025.04', 'SQLD', 'SQL 개발자'],
   ['2025.03', 'ADsP', '데이터분석준전문가']
 ];
+// 학내 활동: [구분, [[활동 이름, 시기, [[소제목, 내용]]]]]
+const activities = [
+  ['연구', [
+    ['비전 기반 실시간 낙상 감지 시스템 개발', '2024년 2학기', [
+      ['역할', '학생연구자 · PM, 연구·개발 총괄, 교육 담당']
+    ]],
+    ['자연어처리 스터디 및 교내 AI 챗봇 개발', '2023년 2학기', [
+      ['역할', '학생연구자 (자유연구)'],
+      ['데이터', '말뭉치 데이터 직접 수집 및 구축']
+    ]]
+  ]],
+  ['교육', [
+    ['수업 조교 (TA)', '3개 학기', [
+      ['2025-1', '인공지능수학, 딥러닝프레임워크'],
+      ['2024-2', '오픈소스프로젝트, 데이터기초수학'],
+      ['2023-2', '데이터분석입문, 데이터기초수학']
+    ]]
+  ]],
+  ['학회', [
+    ['인공지능 명예학회', '2023년 2학기 ~ 2024년 1학기', []]
+  ]]
+];
 
 function App() {
   const projects = useJson('./projects.json');
@@ -114,6 +136,30 @@ function App() {
             ${full && html`<p className="text-sm text-ink/60">${full}</p>`}
           </li>`)}
       </ol>
+      <h3 lang="ko" className="mt-12 mb-5 text-lg font-bold">학내 활동</h3>
+      <div lang="ko" className="rounded-3xl bg-white px-6 sm:px-8 divide-y divide-ink/10">
+        ${activities.map(([group, items]) => html`
+          <div key=${group} className="grid gap-3 py-6 sm:grid-cols-6">
+            <h4 className="font-bold text-cobalt">${group}</h4>
+            <div className="sm:col-span-5 space-y-6">
+              ${items.map(([name, period, rows]) => html`
+                <div key=${name}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <p className="font-bold">${name}</p>
+                    <p className="text-sm text-ink/60">${period}</p>
+                  </div>
+                  ${rows.length > 0 && html`
+                    <dl className="mt-2 space-y-1 text-sm">
+                      ${rows.map(([k, v]) => html`
+                        <div key=${k} className="flex gap-3">
+                          <dt className="w-14 shrink-0 text-ink/60">${k}</dt>
+                          <dd>${v}</dd>
+                        </div>`)}
+                    </dl>`}
+                </div>`)}
+            </div>
+          </div>`)}
+      </div>
     </section>
 
     <section id="projects" className=${wrap}>
