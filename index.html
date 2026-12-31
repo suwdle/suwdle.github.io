@@ -116,6 +116,14 @@ const Activities = ({ title, groups }) => html`
           </div>`)}
       </div>`;
 
+const skills = [
+  ['Languages', ['Python', 'Java', 'JavaScript', 'TypeScript']],
+  ['AI / ML', ['PyTorch', 'TensorFlow', 'Scikit-learn']],
+  ['LLM', ['LangChain', 'LangGraph']],
+  ['Robotics', ['ROS2']],
+  ['Infra & Tools', ['Docker', 'AWS', 'Linux', 'Vercel', 'Supabase']]
+];
+
 function App() {
   const projects = useJson('./projects.json');
   const pubs = useJson('./publications.json');
@@ -167,6 +175,16 @@ function App() {
           </ul>
         </div>
       </div>
+      <h3 className="mt-10 mb-5 text-lg font-bold">Skills</h3>
+      <dl className="rounded-3xl bg-white px-6 sm:px-8 divide-y divide-ink/10">
+        ${skills.map(([group, items]) => html`
+          <div key=${group} className="grid gap-3 py-4 sm:grid-cols-6 sm:items-center">
+            <dt className="font-bold text-cobalt">${group}</dt>
+            <dd className="sm:col-span-5 flex flex-wrap gap-2">
+              ${items.map(x => html`<span key=${x} className="rounded-full bg-mist px-3 py-1 text-sm font-medium">${x}</span>`)}
+            </dd>
+          </div>`)}
+      </dl>
       <h3 lang="ko" className="mt-10 mb-5 text-lg font-bold">자격증</h3>
       <ol lang="ko" className="grid gap-6 sm:grid-cols-4">
         ${certs.map(([date, name, full]) => html`
@@ -208,6 +226,7 @@ function App() {
         <${Title}>Let's talk<//>
         <a href="mailto:suwdle1917@gmail.com" className="font-display text-xl sm:text-3xl font-extrabold text-tang hover:underline">suwdle1917@gmail.com</a>
         <p className="mt-4">GitHub: <a href="https://github.com/suwdle" target="_blank" rel="noopener noreferrer" className="underline">github.com/suwdle</a></p>
+        <p className="mt-16 text-sm text-white/50">© 2026 Seokjun Song. All rights reserved.</p>
       </div>
     </section>
   </main>`;
